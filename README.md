@@ -37,10 +37,11 @@ docker compose ps
 
 The service listens on container port `3000`, is available to the host at
 `http://127.0.0.1:7662`, and joins the external Docker network `my-network`.
-The Cloudflare Tunnel public hostname `animals.collinthedev.com` should target:
+The Cloudflare Tunnel public hostname `animals.collinthedev.com` should target
+the service's `animals` network alias:
 
 ```text
-http://animals-bear-trail:3000
+http://animals:3000
 ```
 
 `ORIGIN` is set to `https://animals.collinthedev.com` for correct SvelteKit
