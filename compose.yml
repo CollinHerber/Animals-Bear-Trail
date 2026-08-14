@@ -1,0 +1,33 @@
+name: animals-bear-trail
+
+services:
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: animals-bear-trail:local
+    container_name: animals-bear-trail
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      ORIGIN: https://animals.collinthedev.com
+    ports:
+      - "127.0.0.1:7662:3000"
+    networks:
+      - my-network
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  my-network:
+    external: true
