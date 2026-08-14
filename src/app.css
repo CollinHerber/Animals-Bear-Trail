@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@plugin 'flowbite/plugin';
+@source '../node_modules/flowbite-svelte/dist';
+@source '../node_modules/flowbite-svelte-icons/dist';
+
+@theme {
+	--color-bark-950: #130f0d;
+	--color-bark-900: #1e1713;
+	--color-bark-800: #30241e;
+	--color-bark-700: #49362c;
+	--color-ember-900: #5b1519;
+	--color-ember-800: #751d22;
+	--color-ember-700: #8e292c;
+	--color-tan-50: #faf5e9;
+	--color-tan-100: #f2e5c9;
+	--color-tan-200: #e3cca2;
+	--color-tan-300: #cda86f;
+	--font-display: Georgia, 'Times New Roman', serif;
+	--font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+	font-family: var(--font-sans);
+	color: var(--color-bark-950);
+	background: var(--color-tan-50);
+	font-synthesis: none;
+}
+
+html {
+	scroll-behavior: smooth;
+	background: var(--color-bark-950);
+}
+
+body {
+	margin: 0;
+	min-width: 320px;
+	background:
+		radial-gradient(circle at 12% 0%, rgb(205 168 111 / 0.15), transparent 32rem),
+		var(--color-tan-50);
+}
+
+::selection {
+	color: var(--color-tan-50);
+	background: var(--color-ember-800);
+}
+
+a,
+button {
+	-webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 3px solid var(--color-tan-300);
+	outline-offset: 4px;
+}
+
+.display-heading {
+	font-family: var(--font-display);
+	font-weight: 700;
+	letter-spacing: -0.035em;
+}
+
+.wood-panel {
+	background-color: var(--color-bark-900);
+	background-image:
+		linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+		linear-gradient(rgb(255 255 255 / 0.018) 1px, transparent 1px);
+	background-size: 54px 18px;
+}
+
+.torn-rule {
+	height: 7px;
+	background: linear-gradient(90deg, transparent, var(--color-ember-800) 12%, var(--color-ember-800) 88%, transparent);
+	clip-path: polygon(0 42%, 6% 14%, 14% 61%, 23% 27%, 35% 70%, 48% 20%, 59% 61%, 72% 12%, 84% 64%, 94% 24%, 100% 48%, 100% 100%, 0 100%);
+}
+
+.photo-frame {
+	box-shadow: 0 22px 55px rgb(19 15 13 / 0.24);
+	border: 8px solid #f2e5c9;
+}
+
+.grain {
+	position: relative;
+}
+
+.grain::after {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	content: '';
+	opacity: 0.14;
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+	mix-blend-mode: soft-light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
