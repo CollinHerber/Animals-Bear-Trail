@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import { business } from '$lib/site';
+	import { business } from '#lib/site.ts';
 	import Icon from './Icon.svelte';
 	import Claw from './Claw.svelte';
 	let open = $state(false);

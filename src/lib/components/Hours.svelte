@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { getContext, onMount } from 'svelte';
-	import { business, hours, kitchenTime, type schedule } from '$lib/site';
+	import { business, hours, kitchenTime, type schedule } from '#lib/site.ts';
 	import Icon from './Icon.svelte';
 	import Photo from './Photo.svelte';
 	const current = getContext<() => ReturnType<typeof schedule>>('hours');
@@ -32,7 +32,7 @@
 	<div>
 		<div class="print">
 			<Photo name="bear-trail-exterior" />
-			<div class="highway" class:stamp bind:this={badge} aria-hidden="true">
+			<div class={['highway', { stamp }]} bind:this={badge} aria-hidden="true">
 				<span>Wisconsin</span><b>64</b>
 			</div>
 		</div>
@@ -44,7 +44,7 @@
 		<table aria-label="Regular bar hours, Central time">
 			<tbody>
 				{#each hours as row, i}
-					<tr class:current={current().serviceDay === i}>
+					<tr class={{ current: current().serviceDay === i }}>
 						<th scope="row"
 							>{row.day}{#if i === current().today}<small>Today</small>{/if}</th
 						>

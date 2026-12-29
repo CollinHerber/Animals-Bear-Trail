@@ -1,8 +1,8 @@
-// Run with node --experimental-strip-types --test tests/hours.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { schedule } from '../src/lib/site.ts';
 
+/** @param {string} iso */
 function at(iso) {
 	return schedule(new Date(iso));
 }

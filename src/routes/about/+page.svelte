@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { business } from '$lib/site';
-	import Photo from '$lib/components/Photo.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Parking from '$lib/components/Parking.svelte';
+	import { business } from '#lib/site.ts';
+	import Photo from '#lib/components/Photo.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Parking from '#lib/components/Parking.svelte';
 </script>
 
 <svelte:head>

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
-	import { business, menu, kitchenTime, type schedule } from '$lib/site';
-	import Photo from '$lib/components/Photo.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Ticket from '$lib/components/Ticket.svelte';
+	import { business, menu, kitchenTime, type schedule } from '#lib/site.ts';
+	import Photo from '#lib/components/Photo.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Ticket from '#lib/components/Ticket.svelte';
 	const current = getContext<() => ReturnType<typeof schedule>>('hours');
 </script>
 

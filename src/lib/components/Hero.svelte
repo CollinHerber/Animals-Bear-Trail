@@ -5,7 +5,7 @@
 	import Rips from './Rips.svelte';
 	import Wordmark from './Wordmark.svelte';
 	import Claw from './Claw.svelte';
-	import { business } from '$lib/site';
+	import { business } from '#lib/site.ts';
 	const scenes = ['bar-interior', 'backwoods-bar', 'trail-rides', 'bear-trail-exterior'] as const;
 	const focalPoints = ['22% 50%', '55% 47%', '53% 40%', '42% 43%'];
 	const descriptions = ['Inside the bar', 'Behind the bar', 'The parking lot', 'Along Highway 64'];
@@ -107,20 +107,19 @@
 </script>
 
 <section class="hero" aria-label="Welcome">
-	<div class="room" class:slicing={tearing}>
+	<div class={['room', { slicing: tearing }]}>
 		<div class="still" style={'--focus:' + focalPoints[scene]}>
 			<Photo name={scenes[scene]} priority sizes="(max-width: 750px) 100vw, 66vw" />
 		</div>
 		{#if incoming !== undefined}
-			<div class="next" class:tearing style={'--focus:' + focalPoints[incoming]}>
+			<div class={['next', { tearing }]} style={'--focus:' + focalPoints[incoming]}>
 				<Photo name={scenes[incoming]} priority decorative sizes="(max-width: 750px) 100vw, 66vw" {ready} />
 			</div>
 		{/if}
 		<span class="sr-only" aria-live="polite">{descriptions[scene]}</span>
 	</div>
 	<div
-		class="seam"
-		class:unfold={strike === 1}
+		class={['seam', { unfold: strike === 1 }]}
 		style:--edge={'polygon(0 0,' + edge + ',0 100%)'}
 		aria-hidden="true"
 	>

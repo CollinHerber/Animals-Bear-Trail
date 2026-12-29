@@ -44,12 +44,12 @@
 					[0.9, 1, 1, 0.91][i] +
 					')'}
 			>
-				<g class="cut" class:run={strike > 0} style={'--lag:' + i * 45 + 'ms'}>
+				<g class={['cut', { run: strike > 0 }]} style={'--lag:' + i * 45 + 'ms'}>
 					<path d={slit} stroke="#ffe3a9" stroke-width="7" stroke-linejoin="bevel" fill="#190e09" />
 					<path d={slit} fill="url(#blood)" stroke="#280e06" stroke-width="2" />
 					<path d="M-18 313L-27 364L-20 342L-29 394L-11 376L-2 233L-14 337Z" fill="#220f07" opacity=".66" />
 				</g>
-				<g class:talon={strike > 0} style={'--lag:' + i * 45 + 'ms'}>
+				<g class={{ talon: strike > 0 }} style={'--lag:' + i * 45 + 'ms'}>
 					<path
 						d="M-26 421Q-15 379 1 393Q20 417 2 454Q-8 488 4 522Q-34 490 -26 421Z"
 						fill="#120f0c"

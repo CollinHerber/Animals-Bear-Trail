@@ -40,7 +40,7 @@
 
 {#if ready}
 	<button
-		class:torn
+		class={{ torn }}
 		style:--pull={drag}
 		aria-pressed={torn}
 		aria-label={torn ? 'Guard your curds. Tap to mend the ticket' : 'House rule. Swipe or tap to tear'}

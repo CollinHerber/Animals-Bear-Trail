@@ -16,7 +16,7 @@
 	aria-pressed={back}
 	onclick={() => (back = !back)}
 >
-	<span class="disc" class:back>
+	<span class={['disc', { back }]}>
 		<span class="side">
 			<svg viewBox="0 0 200 200" aria-hidden="true">
 				<defs

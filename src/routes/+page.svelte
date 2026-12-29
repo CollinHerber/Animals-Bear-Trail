@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Hero from '$lib/components/Hero.svelte';
-	import Hours from '$lib/components/Hours.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Photo from '$lib/components/Photo.svelte';
-	import { business, menu } from '$lib/site';
+	import Hero from '#lib/components/Hero.svelte';
+	import Hours from '#lib/components/Hours.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Photo from '#lib/components/Photo.svelte';
+	import { business, menu } from '#lib/site.ts';
 
 	const localBusiness = {
 		'@context': 'https://schema.org',

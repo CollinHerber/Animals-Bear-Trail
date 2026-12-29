@@ -4,15 +4,14 @@ Server-rendered website for Animal's Bear Trail Bar & Grill in Mountain, Wiscons
 
 ## Stack
 
-- SvelteKit with the Node SSR adapter
-- Svelte 5 and TypeScript
+- SvelteKit 3 with the Node SSR adapter and Node 26 LTS
+- Svelte 5 and TypeScript 7
 - Tailwind CSS 4
-- Flowbite Svelte and Flowbite Svelte Icons
 
 ## Local development
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -20,6 +19,7 @@ npm run dev
 
 ```sh
 npm run check
+npm test
 npm run build
 ```
 

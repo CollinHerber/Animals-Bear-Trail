@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { business } from '$lib/site';
+	import { business } from '#lib/site.ts';
 	import Coaster from './Coaster.svelte';
 	import Icon from './Icon.svelte';
 	let sticky = $state(false);
