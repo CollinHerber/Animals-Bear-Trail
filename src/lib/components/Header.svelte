@@ -1,66 +1,231 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Button } from 'flowbite-svelte';
-	import { BarsOutline, CloseOutline, PhoneOutline } from 'flowbite-svelte-icons';
+	import { afterNavigate } from '$app/navigation';
 	import { business } from '$lib/site';
-
-	let menuOpen = $state(false);
-	let pathname = $derived(page.url.pathname);
+	import Icon from './Icon.svelte';
+	import Claw from './Claw.svelte';
+	let open = $state(false);
+	let trigger: HTMLElement;
 	const links = [
-		{ href: '/', label: 'Home' },
-		{ href: '/about', label: 'About' },
-		{ href: '/menu', label: 'Menu' }
+		['/', 'Home'],
+		['/menu', 'Menu'],
+		['/#hours', 'Hours'],
+		['/about', 'About']
 	];
+	afterNavigate(() => {
+		open = false;
+	});
+	function dismiss() {
+		if (open) {
+			open = false;
+			trigger.focus();
+		}
+	}
 </script>
 
-<header class="sticky top-0 z-50 border-b border-tan-300/25 bg-bark-950/95 text-tan-50 shadow-2xl backdrop-blur">
-	<a href="#main-content" class="sr-only z-[60] rounded bg-tan-50 px-4 py-3 text-bark-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
-	<div class="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-5 px-4 sm:px-6 lg:px-8">
-		<a href="/" class="group flex min-w-0 items-center gap-3" aria-label="Animal's Bear Trail home">
-			<img src="/brand-mark.png" alt="" class="h-14 w-14 rounded-sm object-cover shadow-lg ring-1 ring-tan-300/40" />
-			<span class="min-w-0">
-				<span class="block font-display text-xl font-bold leading-none tracking-tight text-tan-50 sm:text-2xl">Animal's</span>
-				<span class="mt-1 block text-[0.66rem] font-extrabold uppercase tracking-[0.24em] text-tan-300 sm:text-xs">Bear Trail Bar</span>
-			</span>
-		</a>
-
-		<nav class="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
-			{#each links as link}
-				<a
-					href={link.href}
-					aria-current={pathname === link.href ? 'page' : undefined}
-					class="rounded-sm px-4 py-3 text-sm font-extrabold uppercase tracking-[0.16em] transition-colors {pathname === link.href ? 'bg-ember-800 text-white' : 'text-tan-100 hover:bg-bark-800 hover:text-white'}"
-				>{link.label}</a>
-			{/each}
-		</nav>
-
-		<div class="hidden md:block">
-			<Button href={business.phoneHref} class="rounded-sm border-0 bg-tan-200 px-5 py-3 font-extrabold text-bark-950 hover:bg-tan-100 focus:ring-tan-300">
-				<PhoneOutline class="me-2 h-4 w-4" /> Call us
-			</Button>
-		</div>
-
-		<button
-			type="button"
-			class="inline-flex h-12 w-12 items-center justify-center rounded-sm border border-tan-300/40 text-tan-100 hover:bg-bark-800 md:hidden"
-			aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-			aria-expanded={menuOpen}
-			onclick={() => (menuOpen = !menuOpen)}
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key === 'Escape') dismiss();
+	}}
+/>
+<header class="timber">
+	<a class="skip" href="#main-content">Skip to content</a>
+	<div class="wrap">
+		<a class="logo" aria-label="Animal’s Bear Trail home" href="/"
+			><Claw /><span>Animal’s <strong>Bear Trail</strong></span></a
 		>
-			{#if menuOpen}<CloseOutline class="h-6 w-6" />{:else}<BarsOutline class="h-6 w-6" />{/if}
-		</button>
+		{#snippet linksList()}
+			{#each links as [url, label]}
+				<a
+					href={url}
+					aria-current={page.url.pathname + (page.url.hash === '#hours' ? '#hours' : '') === url
+						? 'page'
+						: undefined}
+					onclick={() => (open = false)}>{label}</a
+				>
+			{/each}
+		{/snippet}
+		<nav class="desktop" aria-label="Primary">{@render linksList()}</nav>
+		<a class="call" href={business.phoneHref}><Icon name="phone" /><span>{business.phone}</span><b>Call</b></a
+		>
+		<details bind:open>
+			<summary class="toggle" bind:this={trigger} aria-label={open ? 'Close navigation' : 'Open navigation'}
+				><Icon name={open ? 'close' : 'nav'} /></summary
+			>
+			<nav id="primary" aria-label="Mobile">{@render linksList()}</nav>
+		</details>
 	</div>
-
-	{#if menuOpen}
-		<nav class="border-t border-tan-300/20 bg-bark-900 px-4 py-4 md:hidden" aria-label="Mobile navigation">
-			<div class="mx-auto grid max-w-7xl gap-2">
-				{#each links as link}
-					<a href={link.href} onclick={() => (menuOpen = false)} class="rounded-sm px-4 py-3 text-base font-extrabold uppercase tracking-[0.14em] {pathname === link.href ? 'bg-ember-800 text-white' : 'text-tan-100 hover:bg-bark-800'}">{link.label}</a>
-				{/each}
-				<a href={business.phoneHref} class="mt-2 flex items-center justify-center rounded-sm bg-tan-200 px-4 py-3 font-extrabold text-bark-950">
-					<PhoneOutline class="me-2 h-5 w-5" /> {business.phone}
-				</a>
-			</div>
-		</nav>
-	{/if}
 </header>
+
+<style>
+	header {
+		position: relative;
+		z-index: 5;
+		border-bottom: 3px solid var(--gold);
+	}
+	.wrap,
+	nav,
+	.logo,
+	.call {
+		display: flex;
+		align-items: center;
+	}
+	.wrap {
+		min-height: 80px;
+		justify-content: space-between;
+		gap: 18px;
+	}
+	.logo,
+	.call,
+	nav {
+		font: 700 1.04rem var(--display);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+	.logo {
+		gap: 10px;
+		font-size: clamp(1.04rem, 1.7vw, 1.55rem);
+		letter-spacing: 0.01em;
+	}
+	.logo :global(svg) {
+		color: var(--gold);
+		transform: rotate(7deg);
+		transition: transform 0.24s;
+	}
+	.logo:hover :global(svg) {
+		transform: translate(-2px, 2px) rotate(-4deg);
+	}
+	.logo strong {
+		font-weight: inherit;
+	}
+	nav {
+		gap: clamp(18px, 3.1vw, 52px);
+	}
+	nav a,
+	.call {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: 46px;
+	}
+	nav a:after {
+		content: '';
+		height: 5px;
+		background: var(--gold);
+		clip-path: polygon(0 48%, 96% 0, 90% 24%, 100% 45%, 66% 80%, 75% 90%, 4% 100%);
+		position: absolute;
+		inset: auto -5px 1px;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.16s;
+	}
+	nav :is(a:hover, a:focus-visible, [aria-current]):after {
+		transform: scaleX(1);
+	}
+	nav [aria-current] {
+		color: var(--gold);
+	}
+	.call {
+		color: var(--ink);
+		background: var(--gold);
+		padding: 0 19px;
+		gap: 9px;
+		letter-spacing: 0.035em;
+		transition: background 0.2s;
+	}
+	.call:hover {
+		background: var(--cream);
+	}
+	details,
+	.call b {
+		display: none;
+	}
+	.skip {
+		position: absolute;
+		top: -100px;
+		left: 10px;
+		background: white;
+		color: black;
+		padding: 0.7em;
+		z-index: 2;
+	}
+	.skip:focus {
+		top: 5px;
+	}
+	@media (max-width: 800px) {
+		.wrap {
+			min-height: 66px;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+		.call {
+			margin-left: auto;
+			font-size: 0.95rem;
+			padding: 0 12px;
+			gap: 5px;
+			min-height: 44px;
+		}
+		.logo {
+			gap: 6px;
+		}
+		.logo :global(svg) {
+			width: 39px;
+			height: 43px;
+		}
+		nav.desktop {
+			display: none;
+		}
+		details {
+			display: block;
+		}
+		details nav {
+			position: absolute;
+			inset: 100% 0 auto;
+			padding-block: 12px;
+			justify-content: space-evenly;
+			background: var(--ink);
+			border-bottom: 3px solid var(--gold);
+			gap: 10px;
+		}
+		summary::-webkit-details-marker {
+			display: none;
+		}
+		.toggle {
+			cursor: pointer;
+			list-style: none;
+			display: grid;
+			place-items: center;
+			width: 44px;
+			height: 44px;
+		}
+		summary:focus-visible {
+			outline: 3px solid var(--gold);
+		}
+		.toggle :global(svg) {
+			width: 28px;
+			height: 28px;
+		}
+	}
+	@media (max-width: 540px) {
+		.call span {
+			display: none;
+		}
+		.call b {
+			display: block;
+		}
+		.call :global(svg) {
+			width: 17px;
+		}
+		.logo {
+			font-size: 1rem;
+		}
+	}
+	@media (max-width: 370px) {
+		.logo strong {
+			display: block;
+		}
+		.logo {
+			line-height: 1.1;
+		}
+	}
+</style>

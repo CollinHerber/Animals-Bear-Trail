@@ -1,40 +1,136 @@
 <script lang="ts">
-	import { ClockOutline, FacebookSolid, MapPinOutline, PhoneOutline } from 'flowbite-svelte-icons';
+	import { onMount } from 'svelte';
+	import { page } from '$app/state';
 	import { business } from '$lib/site';
+	import Coaster from './Coaster.svelte';
+	import Icon from './Icon.svelte';
+	let sticky = $state(false);
+	let footer: HTMLElement;
+	onMount(() => {
+		function check() {
+			const anchor = document.getElementById('main-actions');
+			sticky =
+				window.innerWidth <= 750 &&
+				(anchor ? anchor.getBoundingClientRect().bottom < 0 : window.scrollY > 200) &&
+				footer.getBoundingClientRect().top > window.innerHeight - 64;
+		}
+		check();
+		window.addEventListener('scroll', check, { passive: true });
+		window.addEventListener('resize', check);
+		return () => {
+			window.removeEventListener('scroll', check);
+			window.removeEventListener('resize', check);
+		};
+	});
 </script>
 
-<footer class="wood-panel border-t-4 border-ember-800 text-tan-100">
-	<div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
+<footer class="timber" bind:this={footer}>
+	<div class="wrap">
 		<div>
-			<div class="flex items-center gap-3">
-				<img src="/brand-mark.png" alt="" class="h-16 w-16 rounded-sm" />
-				<div>
-					<p class="font-display text-2xl font-bold text-white">Animal's Bear Trail</p>
-					<p class="text-xs font-bold uppercase tracking-[0.2em] text-tan-300">Bar & Grill · Mountain, Wisconsin</p>
-				</div>
-			</div>
-			<p class="mt-5 max-w-sm text-sm leading-6 text-tan-200">Cold drinks, good food and true Northwoods hospitality—right where Highway 64 meets the trail.</p>
+			<p class="brand">Animal’s Bear Trail</p>
+			<p>Bar &amp; Grill · Mountain, Wisconsin</p>
+			<a href={business.facebook} class="link">Follow on Facebook <Icon name="arrow" /></a>
 		</div>
-
 		<div>
-			<p class="mb-4 text-xs font-extrabold uppercase tracking-[0.2em] text-tan-300">Find your way</p>
-			<div class="space-y-4 text-sm">
-				<a href={business.maps} target="_blank" rel="noreferrer" class="flex items-start gap-3 hover:text-white">
-					<MapPinOutline class="mt-0.5 h-5 w-5 shrink-0 text-tan-300" />
-					<span>{business.address}<br />{business.cityState}</span>
-				</a>
-				<a href={business.phoneHref} class="flex items-center gap-3 hover:text-white"><PhoneOutline class="h-5 w-5 text-tan-300" /> {business.phone}</a>
-				<p class="flex items-center gap-3"><ClockOutline class="h-5 w-5 text-tan-300" /> Kitchen open until 8 PM</p>
-			</div>
+			<a class="place" href={business.maps}>{business.address}<br />{business.cityState}</a>
+			<a class="phone" href={business.phoneHref}>{business.phone}</a>
+			<a class="link" href="/#hours">Hours &amp; directions <Icon name="arrow" /></a>
 		</div>
-
-		<div>
-			<p class="mb-4 text-xs font-extrabold uppercase tracking-[0.2em] text-tan-300">Stay on the trail</p>
-			<a href={business.facebook} target="_blank" rel="noreferrer" class="inline-flex items-center gap-3 rounded-sm border border-tan-300/40 px-5 py-3 font-bold hover:bg-tan-100 hover:text-bark-950">
-				<FacebookSolid class="h-5 w-5" /> Follow on Facebook
-			</a>
-			<p class="mt-6 text-xs leading-5 text-tan-300/80">Hours and menu availability can change for holidays and events. Give us a call before a long ride.</p>
-		</div>
+		<Coaster />
 	</div>
-	<div class="border-t border-tan-300/15 px-4 py-5 text-center text-xs text-tan-300/70">© {new Date().getFullYear()} Animal's Bear Trail Bar. All rights reserved.</div>
+	<p class="fine">
+		© {new Date().getFullYear()}
+		{business.name}. Holiday hours and menu availability can change. Call before a long ride.
+	</p>
 </footer>
+{#if sticky}
+	<nav aria-label="Quick links" class="timber">
+		{#if page.url.pathname === '/menu'}
+			<a href="/#hours"><Icon name="clock" />Hours</a>
+		{:else}
+			<a href="/menu"><Icon name="menu" />Menu</a>
+		{/if}
+		<a href={business.maps}><Icon name="map" />Directions</a>
+		<a href={business.phoneHref}><Icon name="phone" />Call</a>
+	</nav>
+{/if}
+
+<style>
+	footer {
+		border-top: 5px solid var(--gold);
+	}
+	.wrap {
+		display: grid;
+		grid-template-columns: 1.25fr 1fr 0.65fr;
+		gap: 5%;
+		align-items: center;
+		padding-block: 55px;
+		font-size: 1.12rem;
+	}
+	.brand {
+		font: 700 clamp(1.9rem, 3.3vw, 3.6rem)/1.1 var(--display);
+		text-transform: uppercase;
+		margin-bottom: 8px;
+	}
+	.place,
+	.phone {
+		display: block;
+		width: fit-content;
+		min-height: 44px;
+	}
+	.phone {
+		font: 700 1.45rem var(--display);
+		margin-top: 10px;
+	}
+	.place:hover,
+	.phone:hover {
+		text-decoration: underline;
+	}
+	.fine {
+		border-top: 1px solid #fff2cf3d;
+		text-align: center;
+		padding: 20px 6%;
+		font-size: 0.92rem;
+	}
+	nav {
+		display: flex;
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 10;
+		padding-bottom: env(safe-area-inset-bottom);
+		border-top: 2px solid var(--gold);
+		animation: up 0.2s ease-out;
+	}
+	nav a {
+		display: flex;
+		flex: 1;
+		justify-content: center;
+		align-items: center;
+		text-transform: uppercase;
+		min-height: 58px;
+		gap: 6px;
+		font: 600 0.96rem var(--display);
+	}
+	nav a:nth-child(2) {
+		flex: 1.38;
+		background: var(--gold);
+		color: var(--ink);
+	}
+	@keyframes up {
+		from {
+			transform: translateY(100%);
+		}
+	}
+	@media (max-width: 750px) {
+		.wrap {
+			grid-template-columns: 1fr;
+			gap: 24px;
+			text-align: center;
+			padding-block: 38px;
+		}
+		.phone,
+		.place {
+			margin-inline: auto;
+		}
+	}
+</style>
